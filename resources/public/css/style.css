@@ -13,7 +13,7 @@
   --nav-bg: gray; /* #1e293b */
   --nav-surface: #334155;
   --nav-surface-hover: #475569;
-  --nav-text: #f8fafc;
+  --nav-text: #f8fafc; 
   --nav-accent: #38bdf8;
 
   /* Typography */
@@ -28,6 +28,7 @@
   margin: 0;
   padding: 0;
 }
+
 
 body {
   background-color: var(--primary-bg-color);
@@ -47,6 +48,31 @@ hr {
   width: 100%;
   border: none;
   border-top: 1px solid var(--divider-color);
+}
+
+dialog {
+    margin: auto;
+    min-width: calc(50% - 5em - 6px);
+    min-height: 50%;
+
+  &[open] {
+      background-color: white;
+    border: 0;
+    border-radius: 12px;
+    box-shadow:
+      0 2.8px 2.2px rgba(0, 0, 0, 0.034),
+      0 6.7px 5.3px rgba(0, 0, 0, 0.048),
+      0 12.5px 10px rgba(0, 0, 0, 0.06),
+      0 22.3px 17.9px rgba(0, 0, 0, 0.072),
+      0 41.8px 33.4px rgba(0, 0, 0, 0.086),
+      0 100px 80px rgba(0, 0, 0, 0.12);
+  }
+
+  &::backdrop {
+    background: hsl(0 0 0 / .5);
+    backdrop-filter: blur(5px);
+  }
+    
 }
 
 /* ==========================================================================
@@ -147,6 +173,11 @@ td {
   user-select: none;
 }
 
+.dropdown-details:hover {
+    background-color: var(--nav-surface-hover);
+    border-radius: 30px;
+}
+
 .dropdown-details summary::-webkit-details-marker {
   display: none;
 }
@@ -163,11 +194,11 @@ td {
 }
 
 .nav-links > li > a:hover,
-.dropbtn:hover {
+.dropbtn:hover span:not(.arrow) {
   color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 8px;
-  text-decoration-thickness: 2px;
+  /* text-decoration: underline; */
+  /* text-underline-offset: 8px; */
+  /* text-decoration-thickness: 2px; */
 }
 
 .dropbtn .arrow {
@@ -209,7 +240,8 @@ td {
   transform: translateY(0);
 }
 
-.dropdown-menu li a {
+.dropdown-menu li a,
+.dropdown-menu li button {
   display: block;
   padding: 0.65rem 1rem;
   color: var(--nav-text);
@@ -219,13 +251,19 @@ td {
   transition: background-color 0.15s ease;
 }
 
+.dropdown-menu li button {
+    background: none;
+    border: none;
+    font: inherit;
+}
+
 .dropdown-menu li a:hover {
   background-color: var(--nav-surface-hover);
   color: #ffffff;
 }
 
 /* ==========================================================================
-   5. Main Dashboard Grid (#home)
+   5. Home page
    ========================================================================== */
 #home.container {
   display: grid;
@@ -307,6 +345,31 @@ td {
   background-color: #f3f4f6;
   border-color: #9ca3af;
 }
+
+/* ===========================================================================
+   Calendar view
+   =========================================================================== */
+
+.calendar-wrapper {
+    display: grid;
+    grid-tempale-columns: 1fr 3fr;
+   grid-template-areas: "side-col main-col main-col main-col"
+
+}
+
+.side-col {
+    grid-area: "side-col";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-col {
+    grid-area: "main-col";
+    display: flex;
+    justify-content: center;
+}
+
 
 /* ==========================================================================
    6. Responsive Breakpoints
