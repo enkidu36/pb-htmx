@@ -15,18 +15,22 @@
     [:summary.dropbtn
      icons/user
      [:span.arrow " ▾ "]
-     [:span user-name ]]
+     [:span user-name]]
     [:menu.dropdown-menu
      [:li [:a {:hx-get "/" :hx-target "body" :hx-replace-url "true"} "Settings"]]
      [:li [:a {:hx-get "/" :hx-target "body" :hx-replace-url "true"} "About"]]
-     [:li [:button#sign-in {:hx-get "/sign-in"
-                   :hx-target "#app-modal-body"
-                   :command "show-modal"
-                   :commandfor "app-modal"}  "Sign In"]]]]])
+     [:li [:button {:hx-get "/sign-in"
+                            :hx-target "#app-modal-body"
+                            :hx-on:click "closeDetails(event)"
+                            :command "show-modal"
+                            :commandfor "app-modal"}  "Sign In"]]]]])
 
 (defn sign-in [_]
-  [:section.sign-in 
-   [:h2 "Sign in:"]] )
+  [:section#sign-in
+   [:h2 "Sign In"]
+   [:form 
+    [:input {:name "firstname" :type "text" :placeholder "Enter first name"}]
+    [:input {:name "lastname" :type "text" :placeholder "Enter last name"}]]])
 
 (defn app-modal []
   [:dialog#app-modal {:closedby "any"}
@@ -48,10 +52,10 @@
     [:script {:src "/public/script.js" :defer "true"}]]
    [:body
     [:header.navbar
-     
+
      [:nav
       [:menu.nav-links
-       [:li [:a.logo {:href "#"} icons/app-logo]]
+       [:li icons/app-logo]
        (nav-li "/" "Home" title)
        (nav-li "/calendar" "Calendar" title)
        (nav-li "/dashboard" "Dashboard" title)
@@ -62,8 +66,7 @@
        [:li icons/messages]
        [:li icons/bell]
        [:li icons/full-screen]]]]
-    
-    
+
     content
 
     (app-modal)]])

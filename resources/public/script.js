@@ -25,20 +25,15 @@ function draw() {
 }
 
 document.addEventListener("click", (e) => {
-  document.querySelectorAll(".dropdown-details[open]").forEach((details) => {
-    if (!details.contains(e.target) || e.target.closest("a")) {
+  document.querySelectorAll("details[open]").forEach((details) => {
+    if (!details.contains(e.target)) {
       details.removeAttribute("open");
     }
-  })
-})
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    document.querySelectorAll(".dropdown-details[open]").forEach((details) => {
-      details.removeAttribute("open");
-    });
-  }
+  });
 });
 
+function closeDetails(e) {
+  e.currentTarget.closest("details").removeAttribute("open");
+}
 
 htmx.onLoad(draw);
