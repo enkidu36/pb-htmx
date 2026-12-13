@@ -19,25 +19,31 @@
     [:menu.dropdown-menu
      [:li [:a {:hx-get "/" :hx-target "body" :hx-replace-url "true"} "Settings"]]
      [:li [:a {:hx-get "/" :hx-target "body" :hx-replace-url "true"} "About"]]
-     [:li [:button {:hx-get "/sign-in"
-                            :hx-target "#app-modal-body"
-                            :hx-on:click "closeDetails(event)"
-                            :command "show-modal"
-                            :commandfor "app-modal"}  "Sign In"]]]]])
+     [:li [:button {:hx-get "/create-profile"
+                    :hx-target "#app-modal-body"
+                    :hx-swap "outerHTML"
+                    :hx-on:click "closeDetails(event)"
+                    :command "show-modal"
+                    :commandfor "app-modal"} "Create Profile"]]]]])
 
-(defn sign-in [_]
-  [:section#sign-in
-   [:h2 "Sign In"]
-   [:form 
-    [:input {:name "firstname" :type "text" :placeholder "Enter first name"}]
-    [:input {:name "lastname" :type "text" :placeholder "Enter last name"}]]])
+(defn create-profile [_]
+  [:section.create-profile
+   [:h2 "Create Profile"]
+   [:form
+    [:p
+     [:label {:for "fullname"} "Full Name"]
+     [:input {:name "fullname" :type "text" :placeholder "Enter first name and last name" :required "required"}]]
+    [:p
+     [:label {:for "email"} "Email"]
+     [:input {:name "email" :type "email" :placeholder "Enter email address" :required "required" }]]
+    [:button {:type "Submit"} "Save Profile"]]])
 
 (defn app-modal []
-  [:dialog#app-modal {:closedby "any"}
-   [:div#app-modal-body "Loading ..."
-    [:button {:command "close" :commandfor "app-modal"}]]])
+  [:dialog#app-modal {:style {:padding "16px"}}
+   [:div#app-modal-body "Loading ..."]
+   [:button {:command "close" :commandfor "app-modal"} "Close"]])
 
-(defn layout [views title content]
+(defn layout [title content]
   (h/raw "<!DOCTYPE html>")
   [:html {:lang "en"}
    [:head
