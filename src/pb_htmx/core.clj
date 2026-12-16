@@ -2,7 +2,7 @@
   (:require [ring.adapter.jetty :refer [run-jetty]]
             [pb-htmx.db :as db]
             [pb-htmx.app :refer [app]])
-  (:gen-class))
+  (:gen-class)) 
 
 (def datasource-options
   {:allow-pool-suspension false

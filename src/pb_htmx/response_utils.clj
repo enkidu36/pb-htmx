@@ -7,5 +7,14 @@
 
 (defn ok-html [content]
   (-> content
-      (response/response)
+      ok
       (response/header "Content-Type" "text/html; charset=utf-8")))
+
+(defn ok-redirect
+  ([content]
+   (ok-redirect "/" content))
+  ([url content]
+   (-> content
+       (response/response)
+       (response/header "HX-Redirect" url))))
+

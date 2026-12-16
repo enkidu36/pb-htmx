@@ -1,6 +1,7 @@
 (ns pb-htmx.views.home
   (:require
-   [hiccup2.core :as h]))
+   [hiccup2.core :as h]
+   [pb-htmx.store :refer [app-ctx]]))
 
 (def training-links
    ["Boost your threshold"
@@ -25,7 +26,7 @@
 
 (defn home [request]
   [:div#home.container
-   [:header "Athlete: Joseph Savoie"]
+   [:header (str "Athlete: " (:email @app-ctx))]
    (info-section)
    [:section#todays-training
     [:h3 "Today's Training"]

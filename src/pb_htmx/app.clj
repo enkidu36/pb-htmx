@@ -1,24 +1,24 @@
 (ns pb-htmx.app
   (:require
+   [hiccup2.core :as h]
    [reitit.ring :as ring]
+   [reitit.ring.middleware.exception :as exception]
    [reitit.ring.middleware.parameters :refer [parameters-middleware]]
+   [ring.middleware.keyword-params :refer [wrap-keyword-params]]
    [ring.middleware.reload :refer [wrap-reload]]
    [ring.middleware.refresh :refer [wrap-refresh]]
-   [pb-htmx.response-utils :as r]
-   [pb-htmx.layout :refer [layout create-profile]]
+   [reitit.coercion.spec]
+   [reitit.ring.coercion :as rrc]
+   [pb-htmx.layout :refer [layout sign-out]]
+   [pb-htmx.middleware :refer [wrap-db wrap-layout wrap-partial coercion-exception-middleware]]
    [pb-htmx.views.home :refer [home]]
    [pb-htmx.views.calendar :refer [calendar]]
    [pb-htmx.views.dashboard :refer [dashboard]]
    [pb-htmx.views.atp :refer [atp]]
-   [pb-htmx.views.sandbox :refer [sandbox]]))
+   [pb-htmx.views.sandbox :refer [sandbox]]
+   [pb-htmx.store :as store :refer [save-profile]]))
 
-;; Store app-ctx
-;; User profile and other information to be used
-;; throughout the app.
-(defonce app-ctx (atom nil))
 
-;; Make app-routes a function (or use #'home, #'calendar, etc.)
-;; so Reitit resolves the newly reloaded view vars on every request
 (defn create-app []
   (ring/ring-handler
    (ring/router
@@ -33,13 +33,17 @@
                     :middleware [[wrap-layout "Dashboard"]]}]
      ["/atp" {:get #'atp
               :middleware [[wrap-layout "ATP"]]}]
+     ["/sign-out" {:get #'sign-out}]
 
-     ;; HTMX Partials here
-     ["/create-profile" {:get #'create-profile
-                         :middleware [wrap-partial]}]
-     
+     ["/profile/save" {:post {:parameters {:form ::store/profile-form}
+                              :handler #'save-profile}}]
+
      ["/public/*" (ring/create-file-handler {:root "resources/public"})]]
-    {:data {:middleware [parameters-middleware]}})
+    {:data {:coercion reitit.coercion.spec/coercion
+            :middleware [parameters-middleware
+                         wrap-keyword-params
+                         coercion-exception-middleware
+                         rrc/coerce-request-middleware]}})
    (ring/create-default-handler)))
 
 (def app
